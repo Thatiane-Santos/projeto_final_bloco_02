@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Categoria } from './categoria/entities/categoria.entitys';
+import { Categoria } from './categoria/entities/categoria.entity';
 import { CategoriaModule } from './categoria/categoria.module';
+import { Produto } from './produto/entities/produto.entity';
+import { ProdutoModule } from './produto/produto.module';
 
 @Module({
   imports: [
@@ -12,12 +14,15 @@ import { CategoriaModule } from './categoria/categoria.module';
       username: 'root',
       password: '250319',
       database: 'db_lojaderoupas',
-      entities: [Categoria],
+      entities: [Categoria, Produto],
       synchronize: true,
+      logging: true
 
     }),
     
-    CategoriaModule
+    CategoriaModule,
+    ProdutoModule
+
   ],
 
   controllers: [],

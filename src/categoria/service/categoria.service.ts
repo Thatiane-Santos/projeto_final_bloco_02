@@ -1,19 +1,24 @@
 import { HttpException, HttpStatus, Injectable } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { DeleteResult, ILike, Repository } from "typeorm";
-import { Categoria } from "../entities/categoria.entitys";
+import { Categoria } from "../entities/categoria.entity";
+import { ProdutoService } from "../../produto/service/produto.service";
 
 
 @Injectable()
 export class CategoriaService {
+    produtoService: any;
     constructor(
         @InjectRepository(Categoria)
-        private categoriaRepository: Repository<Categoria>
+        private categoriaRepository: Repository<Categoria>,
+        
     ) { }
 
     async findAll(): Promise<Categoria[]> {
         return await this.categoriaRepository.find({
-         
+            relations: {
+                produto: true
+            }
         });
     }
 
@@ -23,7 +28,9 @@ export class CategoriaService {
             where: {
                 id
             },
-           
+            relations: {
+                produto: true
+            }
         });
 
         if (!categoria)
@@ -37,11 +44,16 @@ export class CategoriaService {
             where: {
                 descricao: ILike(`%${descricao}%`)
             },
-           
+            relations: {
+                produto: true
+            }
         })
     }
 
     async create(Categoria: Categoria): Promise<Categoria> {
+
+        await this.produtoService.findById(Categoria.produto)
+
         return await this.categoriaRepository.save(Categoria);
     }
 
