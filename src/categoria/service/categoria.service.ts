@@ -52,8 +52,7 @@ export class CategoriaService {
 
     async create(Categoria: Categoria): Promise<Categoria> {
 
-        await this.produtoService.findById(Categoria.produto)
-
+        
         return await this.categoriaRepository.save(Categoria);
     }
 
